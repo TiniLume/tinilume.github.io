@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CallCordon — Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1c1c1e; }
+    h1, h2 { color: #000; }
+    .meta { color: #6e6e73; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>CallCordon Privacy Policy</h1>
+  <p class="meta">Effective date: 20 December 2026 · Publisher: Tinilume</p>
+
+  <h2>1. Overview</h2>
+  <p>CallCordon is designed to match calls and filter eligible messages on your iPhone without requiring an account, advertising SDKs, or third-party tracking. Certain optional features—such as iCloud Sync, QR rule sharing, backups, catalog updates, and carrier spam reporting—involve services or actions described below.</p>
+
+  <h2>2. Call Rules and Contacts</h2>
+  <p>CallCordon uses saved rules to match phone numbers on your iPhone. If you grant Contacts access, it checks accessible numbers locally on your device to exclude saved contacts from matching blocking rules. You can change or revoke Contacts permission at any time in iPhone Settings. Limited Contacts access restricts which numbers CallCordon can check. Your Contacts never leave your device.</p>
+
+  <h2>3. Optional iCloud Sync, QR Sharing, and Backups</h2>
+  <p><strong>iCloud Sync (Pro, optional):</strong> If you enable iCloud Sync, CallCordon uses Apple's <code>NSUbiquitousKeyValueStore</code> tied to your Apple Account to sync the following supported records across your own devices: call rules, SMS filter rules, active Ghost Contacts (plus up to 50 recently expired entries), up to 200 recent spam report records, and deletion tombstones (retained for up to 90 days so deleted items do not reappear on reconnect). Disabling iCloud Sync stops future syncing without deleting data already stored on your device. Apple Contacts are never synced via CallCordon.</p>
+  <p><strong>QR Rule Sharing (Pro, optional):</strong> QR sharing is a separate action that lets you share selected data with another person. Camera access is used solely on-device to scan QR codes; no photos or video are recorded or uploaded. Ghost Contacts and spam reports are deselected by default for QR sharing.</p>
+  <p><strong>Backup Files (optional):</strong> Exported <code>.callcordon</code> backup files may contain personal information such as phone numbers and notes. Review the selected categories before exporting and store backup files in a location you trust. Spam reports are deselected by default when exporting backups.</p>
+
+  <h2>4. SMS Filtering</h2>
+  <p>SMS filtering runs on your iPhone using Apple's IdentityLookup framework. When enabled in iPhone Settings, it processes eligible SMS and MMS messages from unknown senders (excluding iMessage conversations and known contacts) and does not transmit message contents to Tinilume or third-party servers.</p>
+
+  <h2>5. India Spam Reports (1909) and External Links</h2>
+  <p>When you choose to report a call or text, CallCordon prepares a formatted message for your review. If you send it to 1909 (or another configured shortcode), the details in that message are sent through your mobile operator via Apple Messages. Saving a report locally does not submit it. A sent message alone does not establish that the operator accepted or resolved the complaint.</p>
+  <p>Optional quick actions to open WhatsApp (<code>wa.me</code>) or Phone (<code>tel:</code>) hand off the selected number directly to those apps when you tap them.</p>
+
+  <h2>6. Spam Catalog Updates</h2>
+  <p>CallCordon periodically performs a read-only HTTPS request to <code>https://tinilume.github.io/CallCordon/catalog.json</code> (hosted on GitHub Pages) to fetch public regional prefix pack definitions and app version metadata. CallCordon sends no user identifiers, phone numbers, contacts, SMS contents, or rules in this request. Standard web-server access logs (such as IP address and request timestamp) are governed by GitHub's privacy policy.</p>
+
+  <h2>7. Purchases &amp; Local Diagnostics</h2>
+  <p>In-app purchases and subscriptions are processed by Apple via StoreKit. Local crash and performance diagnostics received from Apple's MetricKit remain on your device unless you explicitly choose to export and share a report.</p>
+
+  <h2>8. Data Retention &amp; Contact</h2>
+  <p>You can delete individual rules, Ghost Contacts, SMS filters, or spam reports inside CallCordon at any time, and uninstalling the app removes local app data. If you have questions about this privacy policy or your data, please contact Tinilume support via the App Store listing or the support email published in App Store Connect.</p>
+</body>
+</html>
