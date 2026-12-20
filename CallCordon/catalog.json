@@ -1,0 +1,35 @@
+{
+  "minSupportedVersion": "1.0.0",
+  "latestVersion": "1.0.0",
+  "appStoreURL": "https://apps.apple.com/app/id0000000000",
+  "updateMessage": "A new version of CallCordon is available with improved spam protection.",
+  "catalogVersion": "2026.12.20",
+  "packs": [
+    {
+      "id": "trai_140_promo_core",
+      "title": "India Promotional Calls — 1400 & 1401",
+      "subtitle": "Labels +91 1400****** & +91 1401****** promotional telemarketing prefixes with Caller ID instead of hard-blocking, because promotional calls may be consented. Off by default.",
+      "badge": "Opt-In Caller ID • 2M Numbers",
+      "icon": "person.text.rectangle.fill",
+      "actionMode": "identify",
+      "defaultLabel": "Promotional Call (+91 140)",
+      "prefixes": ["1400", "1401"],
+      "exactNumbers": [],
+      "countryCode": 91,
+      "regionCodes": ["IN"]
+    },
+    {
+      "id": "trai_140_promo_ext",
+      "title": "India Promotional Calls — 1402 & 1408",
+      "subtitle": "Labels +91 1402****** & +91 1408****** promotional telemarketing prefixes with Caller ID instead of hard-blocking, because promotional calls may be consented. Off by default.",
+      "badge": "Opt-In Caller ID • 2M Numbers",
+      "icon": "person.text.rectangle.fill",
+      "actionMode": "identify",
+      "defaultLabel": "Promotional Call (+91 140)",
+      "prefixes": ["1402", "1408"],
+      "exactNumbers": [],
+      "countryCode": 91,
+      "regionCodes": ["IN"]
+    }
+  ]
+}
