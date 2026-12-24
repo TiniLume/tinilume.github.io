@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ZC8KRH3VS6.app.duskrise.shift"],
+        "components": [
+          { "/": "/duskrise/r*", "comment": "DuskRise Rotation Share Link" },
+          { "/": "/duskrise/go*", "comment": "DuskRise Campaign Redirect" }
+        ]
+      }
+    ]
+  }
+}
