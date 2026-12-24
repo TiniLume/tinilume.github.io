@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DuskRise Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #F4F3EE;
+      --surface: #FAF9F6;
+      --border: #D6D3C9;
+      --ink: #181715;
+      --muted: #4A4842;
+      --accent: #E84A1A;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #22211F;
+        --border: #2F2E2A;
+        --ink: #F2F0E8;
+        --muted: #B5B2A8;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 24px 0 8px; font-size: 18px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    ul { padding-left: 20px; }
+    a { color: var(--ink); }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .back {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <div class="eyebrow">100% ON-DEVICE · ZERO ACCOUNTS · ZERO TRACKING</div>
+      <h1>DuskRise Privacy Policy</h1>
+      <p>Effective date: December 2026</p>
+
+      <h2>1. Login-Free &amp; Zero-Telemetry Architecture</h2>
+      <p>DuskRise operates 100% locally on your device without user accounts, cloud servers, ad networks, or third-party analytics or crash-reporting SDKs. DuskRise collects, transmits, sells, or shares zero personal data.</p>
+
+      <h2>2. Data Stored On Your Device</h2>
+      <ul>
+        <li><strong>Shift Rosters &amp; Alarms:</strong> Templates, rotation patterns, shift instances, alarm schedules, and user preferences are stored locally in an on-device SQLite database inside OS application support storage and native alarm ledgers.</li>
+        <li><strong>Apple Health &amp; Android Health Connect (Read-Only):</strong> With your explicit permission, DuskRise reads sleep session timestamps solely on-device to compute daytime recovery stitching and rolling sleep debt. DuskRise never writes to HealthKit/Health Connect and never uploads health records off your device.</li>
+        <li><strong>Device Calendar (Opt-In):</strong> Only if you explicitly enable Calendar Sync, DuskRise writes shift and recovery events to your selected local calendar using OS calendar APIs.</li>
+      </ul>
+
+      <h2>3. User-Controlled Backups &amp; Exports</h2>
+      <p>When you export a <code>.DuskRise</code> archive, CSV hours report, roster image, household sleep card, or rotation share link, the output is created strictly on-device and shared only to destinations you choose. Encrypted backups use AES-256-GCM with a passphrase only you know.</p>
+
+      <h2>4. Platform OS Backups &amp; In-App Purchases</h2>
+      <p>DuskRise Pro subscriptions and lifetime purchases are processed directly by Apple App Store or Google Play Billing with no external login. Standard OS device backups (Apple iCloud / Android Auto Backup) are governed by your device settings.</p>
+
+      <h2>5. Contact</h2>
+      <p>For privacy questions or support, email <a href="mailto:tinilume.support@gmail.com?subject=%5BDuskRise%5D%20Privacy%20Inquiry">tinilume.support@gmail.com</a>. Please include <code>[DuskRise]</code> in the subject line so we can route your inquiry to the right app.</p>
+
+      <div class="actions">
+        <a class="back" href="/duskrise/">Back to DuskRise</a>
+        <a class="back" href="/duskrise/support.html">Support</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
