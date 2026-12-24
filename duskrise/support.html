@@ -1,1 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DuskRise Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #F4F3EE;
+      --surface: #FAF9F6;
+      --chip: #ECEAE3;
+      --border: #D6D3C9;
+      --ink: #181715;
+      --muted: #4A4842;
+      --accent: #E84A1A;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #22211F;
+        --chip: #1A1A18;
+        --border: #2F2E2A;
+        --ink: #F2F0E8;
+        --muted: #B5B2A8;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 26px 0 8px; font-size: 18px; }
+    h3 { margin: 18px 0 4px; font-size: 15px; }
+    p, li { color: var(--muted); font-size: 15px; margin-top: 0; }
+    .note {
+      background: var(--chip);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 14px 0 18px;
+    }
+    a { color: var(--ink); }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    a.btn {
+      display: inline-block;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    a.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF9F6;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <div class="eyebrow">TINILUME SUPPORT · DUSKRISE</div>
+      <h1>DuskRise Support</h1>
+      <p>Need help with shift alarms, sleep stitching, backups, or DuskRise Pro? Reach us directly by email — we do not require accounts or support portals.</p>
 
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:tinilume.support@gmail.com?subject=%5BDuskRise%5D%20Support%20Request&amp;body=App%3A%20DuskRise%0APlatform%3A%20(iOS%20%2F%20Android)%0AOS%20Version%3A%20%0AIssue%20Summary%3A%20">Email DuskRise Support</a>
+        <a class="btn" href="/duskrise/privacy.html">Privacy Policy</a>
+      </div>
+
+      <div class="note">
+        All TiniLume apps share the support address <a href="mailto:tinilume.support@gmail.com?subject=%5BDuskRise%5D%20Support%20Request">tinilume.support@gmail.com</a>. Please keep <code>[DuskRise]</code> in the subject line along with your platform (iOS/Android) and OS version so we can help you faster.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Alarms &amp; Silent / Focus Bypass (iOS 26+ / Android)</h3>
+      <p>On <strong>iOS 26+</strong>, DuskRise uses native <code>AlarmKit</code> so shift-linked wake alarms ring through Silent Mode and Focus. Make sure Alarm access is allowed in iOS Settings. Devices on iOS 18 use a Time-Sensitive notification fallback, which does not bypass the physical Silent switch.</p>
+      <p>On <strong>Android 13+</strong>, grant Notifications, allow Full-Screen Intent (Android 14+), and set battery usage to <strong>Unrestricted</strong> so OEM power savers never delay your exact <code>setAlarmClock</code> wake alarm.</p>
+
+      <h3>Apple Health &amp; Health Connect Sleep Stitching</h3>
+      <p>Sleep reading is strictly read-only and happens entirely on-device. If you do not wear a watch or have no sleep records for a cycle, DuskRise offers the Watch-Free Fallback sheet so you can confirm your sleep window manually.</p>
+
+      <h3>Backups &amp; Passphrases (<code>.DuskRise</code>)</h3>
+      <p>Encrypted <code>.DuskRise</code> backups use AES-256-GCM with a passphrase only you know. Because TiniLume runs zero backend servers and stores zero user data, forgotten backup passphrases cannot be recovered or reset.</p>
+
+      <h3>DuskRise Pro Subscriptions &amp; Restore Purchases</h3>
+      <p>Subscriptions and lifetime purchases are managed directly by Apple App Store or Google Play. To move Pro to a new device signed in to the same store account, open <strong>Settings &rarr; Restore Purchases</strong> inside DuskRise.</p>
+
+      <div class="actions">
+        <a class="btn" href="/duskrise/">Back to DuskRise</a>
+        <a class="btn" href="/">TiniLume Studio</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
