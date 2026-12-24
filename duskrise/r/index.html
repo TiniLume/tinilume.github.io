@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shared Rotation — DuskRise</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #F4F3EE;
+      --surface: #FAF9F6;
+      --chip: #ECEAE3;
+      --border: #D6D3C9;
+      --ink: #181715;
+      --muted: #4A4842;
+      --accent: #E84A1A;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #22211F;
+        --chip: #1A1A18;
+        --border: #2F2E2A;
+        --ink: #F2F0E8;
+        --muted: #B5B2A8;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    main { max-width: 560px; margin: 40px auto; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    h1 { margin: 8px 0 6px; font-size: 24px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .seq { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--chip);
+      border: 1px solid var(--border);
+    }
+    .tpl-list { border-top: 1px solid var(--border); padding-top: 12px; margin-bottom: 18px; }
+    .tpl-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    a.btn {
+      display: block;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    a.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF9F6;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <div class="eyebrow">ZERO-PII ROTATION SHARE LINK · 100% ON-DEVICE</div>
+      <h1 id="rot-name">Shared Shift Rotation</h1>
+      <div class="meta" id="rot-meta">Decoding rotation schedule...</div>
+      <div class="seq" id="rot-seq"></div>
+      <div class="tpl-list" id="rot-tpls"></div>
+      <div class="actions">
+        <a id="open-app" class="btn btn-primary" href="duskrise://r">Open in DuskRise</a>
+        <a id="dl-ios" class="btn" href="https://apps.apple.com/app/id0000000000?pt=00000000&ct=rotation_link&mt=8">Download on App Store</a>
+        <a id="dl-android" class="btn" href="https://play.google.com/store/apps/details?id=com.duskrise.app&referrer=utm_source%3Dshare%26utm_medium%3Dlink%26utm_campaign%3Drotation_link">Get on Google Play</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="/duskrise/privacy.html">Privacy Policy</a>
+      <a href="/duskrise/support.html">Support</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var v = params.get("v");
+      var p = params.get("p");
+      var c = params.get("c") || "rotation_link";
+      var openBtn = document.getElementById("open-app");
+      var metaEl = document.getElementById("rot-meta");
+      var nameEl = document.getElementById("rot-name");
+      var seqEl = document.getElementById("rot-seq");
+      var tplsEl = document.getElementById("rot-tpls");
+
+      function hhmm(min) {
+        var m = ((min % 1440) + 1440) % 1440;
+        var h = String(Math.floor(m / 60)).padStart(2, "0");
+        var mm = String(m % 60).padStart(2, "0");
+        return h + ":" + mm;
+      }
+
+      if (v !== "1" || !p || p.length > 2048) {
+        metaEl.textContent = "Invalid or unsupported rotation share link.";
+        return;
+      }
+
+      openBtn.href = "duskrise://r?v=" + encodeURIComponent(v) + "&p=" + encodeURIComponent(p) + "&c=" + encodeURIComponent(c);
+
+      try {
+        var b64 = p.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4 !== 0) b64 += "=";
+        var jsonStr = decodeURIComponent(escape(atob(b64)));
+        var data = JSON.parse(jsonStr);
+        if (!data || !Array.isArray(data.seq) || !Array.isArray(data.t)) {
+          throw new Error("bad format");
+        }
+        nameEl.textContent = String(data.n || "Shared Shift Rotation");
+        metaEl.textContent = data.seq.length + "-day cycle · Starts " + String(data.s || "");
+
+        data.seq.slice(0, 56).forEach(function (code) {
+          var span = document.createElement("span");
+          span.className = "pill";
+          span.textContent = String(code);
+          seqEl.appendChild(span);
+        });
+
+        data.t.slice(0, 12).forEach(function (tpl) {
+          var row = document.createElement("div");
+          row.className = "tpl-row";
+          var left = document.createElement("span");
+          left.textContent = String(tpl.c) + " · " + String(tpl.n);
+          var right = document.createElement("span");
+          right.textContent = tpl.c === "O" ? "Off" : hhmm(tpl.a) + "–" + hhmm(tpl.b);
+          row.appendChild(left);
+          row.appendChild(right);
+          tplsEl.appendChild(row);
+        });
+      } catch (e) {
+        metaEl.textContent = "Could not preview this rotation link in browser.";
+      }
+    })();
+  </script>
+</body>
+</html>
