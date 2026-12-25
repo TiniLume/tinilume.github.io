@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Official support center for CallCordon — setup guides, FAQs, subscription help, and contact support for iPhone call blocking, Caller ID, Ghost Contacts, and SMS filtering.">
+  <title>CallCordon Support — Help &amp; FAQs</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* CallCordon Brand Palette (Light) */
+      --brand-blue: #1a57d6;
+      --brand-blue-hover: #1446b0;
+      --brand-blue-soft: rgba(26, 87, 214, 0.10);
+      --brand-blue-border: rgba(26, 87, 214, 0.22);
+      --brand-yellow: #facc29;
+      --brand-yellow-soft: rgba(250, 204, 41, 0.22);
+      --brand-yellow-text: #855800;
+
+      /* Surfaces & Typography (Light) */
+      --bg-page: #f5f5f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef0f4;
+      --bg-nav: rgba(255, 255, 255, 0.82);
+      --text-primary: #1d1d1f;
+      --text-secondary: #515154;
+      --text-muted: #6e6e73;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.04);
+      --shadow-icon: 0 8px 24px rgba(26, 87, 214, 0.24);
+      --focus-ring: 0 0 0 3px rgba(26, 87, 214, 0.35);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --max-width: 880px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* CallCordon Brand Palette (Dark) */
+        --brand-blue: #4d87ff;
+        --brand-blue-hover: #6c9dff;
+        --brand-blue-soft: rgba(77, 135, 255, 0.15);
+        --brand-blue-border: rgba(77, 135, 255, 0.32);
+        --brand-yellow: #ffd140;
+        --brand-yellow-soft: rgba(255, 209, 64, 0.18);
+        --brand-yellow-text: #ffd140;
+
+        /* Surfaces & Typography (Dark) */
+        --bg-page: #0c0e13;
+        --bg-card: #161922;
+        --bg-subtle: #1f2430;
+        --bg-nav: rgba(22, 25, 34, 0.82);
+        --text-primary: #f5f5f7;
+        --text-secondary: #c7c7cc;
+        --text-muted: #98989f;
+        --border-subtle: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.30);
+        --shadow-icon: 0 10px 28px rgba(0, 0, 0, 0.50);
+        --focus-ring: 0 0 0 3px rgba(77, 135, 255, 0.45);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--brand-blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-blue);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-link:hover {
+      text-decoration: none;
+    }
+
+    .brand-icon-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-blue);
+      text-decoration: none;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Header */
+    .hero {
+      padding: 52px 0 36px;
+      text-align: center;
+    }
+
+    .hero-icon-wrap {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--brand-blue-soft), var(--brand-yellow-soft));
+      margin-bottom: 20px;
+    }
+
+    .hero-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: block;
+      box-shadow: var(--shadow-icon);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-yellow-soft);
+      color: var(--brand-yellow-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      margin: 0 auto 28px;
+      max-width: 600px;
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill:hover {
+      text-decoration: none;
+      border-color: var(--brand-blue-border);
+      color: var(--brand-blue);
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    .section {
+      padding: 28px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Getting Started Grid */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .guide-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .guide-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .steps-list li + li {
+      margin-top: 6px;
+    }
+
+    .steps-list strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .note-inline {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* FAQ Controls & Accordion */
+    .faq-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .faq-search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+    }
+
+    .faq-search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.95rem;
+    }
+
+    .faq-search::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--brand-blue-border);
+      color: var(--brand-blue);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      border-color: var(--brand-blue-border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+    }
+
+    .faq-body {
+      padding: 0 20px 18px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .faq-body p {
+      margin: 14px 0 0;
+    }
+
+    .faq-body ul,
+    .faq-body ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .faq-body li + li {
+      margin-top: 6px;
+    }
+
+    .faq-body strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .faq-empty {
+      display: none;
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    /* Subscription Support */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .sub-grid {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .sub-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .sub-list li + li {
+      margin-top: 8px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-blue-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand-blue-border);
+      color: var(--brand-blue);
+      text-decoration: none;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 700px) {
+      .contact-layout {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .contact-email-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin: 12px 0 18px;
+      word-break: break-all;
+    }
+
+    .checklist-card {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .checklist-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .checklist-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .checklist-card li + li {
+      margin-top: 6px;
+    }
+
+    .privacy-callout {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-yellow-soft);
+      border-left: 4px solid var(--brand-yellow);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .privacy-callout strong {
+      color: var(--brand-yellow-text);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-blue);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 0.84rem;
+      }
+      .nav-hide-xs {
+        display: none;
+      }
+      .hero {
+        padding: 36px 0 28px;
+      }
+      .card, .contact-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="brand-link" href="#top">
+        <img class="brand-icon-sm" src="assets/app-icon.png" alt="" width="30" height="30">
+        <span>CallCordon</span>
+      </a>
+      <div class="nav-links">
+        <a href="#getting-started">Setup</a>
+        <a href="#faq">FAQ</a>
+        <a href="#subscriptions" class="nav-hide-xs">Subscriptions</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- 1. Header / Hero -->
+    <header id="top" class="hero">
+      <div class="hero-icon-wrap">
+        <img class="hero-icon" src="assets/app-icon.png" alt="CallCordon app icon" width="80" height="80">
+      </div>
+      <div>
+        <span class="hero-eyebrow">CallCordon Support</span>
+      </div>
+      <h1>How can we help?</h1>
+      <p class="hero-subtitle">
+        Setup guides, answers to common questions, and subscription help for CallCordon on iPhone — built for on-device call blocking, Caller ID, Ghost Contacts, and SMS filtering.
+      </p>
+      <div class="quick-pills" role="navigation" aria-label="Quick navigation">
+        <a class="pill" href="#getting-started">Getting Started</a>
+        <a class="pill" href="#faq">Frequently Asked Questions</a>
+        <a class="pill" href="#subscriptions">Subscription Support</a>
+        <a class="pill" href="#contact">Contact Support</a>
+      </div>
+    </header>
+
+    <!-- 2. Getting Started -->
+    <section id="getting-started" class="section" aria-labelledby="getting-started-title">
+      <div class="section-header">
+        <h2 id="getting-started-title">Getting Started</h2>
+        <p>Follow these steps on your iPhone to activate call blocking, Caller ID, and SMS filtering.</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="card guide-card">
+          <span class="guide-badge" aria-hidden="true">1</span>
+          <h3>Enable Call Blocking &amp; Identification</h3>
+          <p>iOS requires you to enable CallCordon in iPhone Settings before it can block or label incoming calls.</p>
+          <ol class="steps-list">
+            <li>Open the iPhone <strong>Settings</strong> app.</li>
+            <li>Tap <strong>Apps &rarr; Phone</strong> (on iOS 18) or <strong>Phone</strong> (on iOS 17).</li>
+            <li>Tap <strong>Call Blocking &amp; Identification</strong>.</li>
+            <li>Under <strong>CallCordon</strong>, turn ON <strong>Part 1</strong> (and additional parts as needed).</li>
+          </ol>
+          <div class="note-inline">
+            Tip: You can also jump directly from inside CallCordon via <strong>Settings &rarr; Open Call Blocking Settings</strong>.
+          </div>
+        </article>
+
+        <article class="card guide-card">
+          <span class="guide-badge" aria-hidden="true">2</span>
+          <h3>Enable All 5 CallCordon Extensions</h3>
+          <p>CallCordon includes five Call Directory extensions — <strong>Part 1</strong> through <strong>Part 5</strong> — each supporting up to 1 million numbers.</p>
+          <ol class="steps-list">
+            <li>Go to <strong>Settings &rarr; Apps &rarr; Phone &rarr; Call Blocking &amp; Identification</strong>.</li>
+            <li>Toggle ON <strong>Part 1, Part 2, Part 3, Part 4, and Part 5</strong>.</li>
+            <li>Return to CallCordon and tap <strong>Check Status</strong> or <strong>Settings &rarr; Refresh Protection</strong>.</li>
+          </ol>
+          <div class="note-inline">
+            Free plans only require <strong>Part 1</strong> (up to 50,000 numbers). Enabling all five parts unlocks the full 5-million-number capacity on CallCordon Pro and large Regional Shields.
+          </div>
+        </article>
+
+        <article class="card guide-card">
+          <span class="guide-badge" aria-hidden="true">3</span>
+          <h3>Enable SMS Filtering</h3>
+          <p>Sort eligible SMS and MMS messages from unknown senders directly into Apple Messages folders on your iPhone.</p>
+          <ol class="steps-list">
+            <li>Open iPhone <strong>Settings</strong>.</li>
+            <li>Tap <strong>Apps &rarr; Messages</strong> (on iOS 18) or <strong>Messages</strong> (on iOS 17).</li>
+            <li>Tap <strong>Unknown &amp; Spam</strong>.</li>
+            <li>Turn ON <strong>Filter Unknown Senders</strong> and select <strong>CallCordon SMS</strong>.</li>
+          </ol>
+          <div class="note-inline">
+            Then open CallCordon's <strong>SMS</strong> tab to enable automatic sorting, OTP protection, or custom keyword rules (Pro).
+          </div>
+        </article>
+
+        <article class="card guide-card">
+          <span class="guide-badge" aria-hidden="true">4</span>
+          <h3>Create &amp; Manage Blocking Rules</h3>
+          <p>Control which calls are blocked or labeled from the <strong>Calls</strong> tab.</p>
+          <ol class="steps-list">
+            <li>Tap the <strong>+</strong> button on the <strong>Calls</strong> tab to create a new rule.</li>
+            <li>Choose <strong>Starting Digits (Prefix)</strong>, <strong>Exact Number</strong>, or open Advanced Options for a <strong>Number Range</strong> or different country code.</li>
+            <li>Select <strong>Block</strong> or <strong>Caller ID Label</strong> (Pro), then save.</li>
+            <li>Swipe left on any rule to delete it, tap a rule to edit it, or use the switch to pause it anytime.</li>
+          </ol>
+          <div class="note-inline">
+            Turn ON <strong>Protect Saved Contacts</strong> in CallCordon Settings so numbers in your Apple Contacts are excluded from matching block rules.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Frequently Asked Questions -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="section-header">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p>Select any question below to view details.</p>
+      </div>
+
+      <div class="faq-controls">
+        <div class="faq-search-wrap">
+          <label for="faq-search" class="skip-link">Filter frequently asked questions</label>
+          <input id="faq-search" class="faq-search" type="search" placeholder="Search FAQs (e.g. OTP, 1909, Ghost Contacts, refund)..." autocomplete="off">
+        </div>
+        <button id="faq-toggle-all" class="btn-ghost" type="button" aria-expanded="false">Expand All</button>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span>How does number series blocking work?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>Many telemarketers and spam callers rotate through numbers that share the same starting digits. Instead of blocking numbers one by one, CallCordon lets you create a <strong>Prefix (Starting Digits)</strong> rule or a custom <strong>Number Range</strong> rule.</p>
+            <p>CallCordon expands your rule locally on your iPhone and registers those numbers with Apple's Call Directory extensions. Free plans support up to 5 active rules (up to 10,000 numbers per rule and 50,000 numbers total). CallCordon Pro supports unlimited active rules (up to 1,000,000 numbers per rule, sharing a 5,000,000-number total capacity across Parts 1–5) as well as Caller ID labeling mode.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I check whether a number is blocked?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>Open the <strong>Calls</strong> tab and use <strong>Check a Number</strong> by entering or pasting any phone number. CallCordon checks the number locally on your iPhone and shows whether it is:</p>
+            <ul>
+              <li>Saved in <strong>Ghost Contacts</strong> (protected from blocking),</li>
+              <li>Protected by <strong>Saved Contacts</strong>,</li>
+              <li>Matched by an active <strong>Blocking</strong> or <strong>Caller ID</strong> rule,</li>
+              <li>Matched by a <strong>Paused</strong> rule, or</li>
+              <li>Currently allowed with no matching rule.</li>
+            </ul>
+            <p>From the same screen, you can edit the matching rule, block the exact number or its starting digits, save it as a Ghost Contact, or open Spam Reporting.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Why am I still receiving unwanted calls?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>If an unwanted call came through, check these common causes:</p>
+            <ol>
+              <li><strong>Extensions not enabled:</strong> Open iPhone <strong>Settings &rarr; Apps &rarr; Phone &rarr; Call Blocking &amp; Identification</strong> and confirm that CallCordon <strong>Part 1</strong> (and <strong>Parts 2–5</strong> if you use large ranges or Regional Shields) are toggled ON.</li>
+              <li><strong>New prefix or country code:</strong> The caller may have used a different starting sequence. Paste the number into <strong>Check a Number</strong> on the Calls tab to verify whether any rule covers it.</li>
+              <li><strong>Paused rule or pending reload:</strong> Check that the rule is turned ON, then tap <strong>Settings &rarr; Refresh Protection</strong> inside CallCordon.</li>
+              <li><strong>Saved contact protection:</strong> Numbers saved in Apple Contacts (when Protect Saved Contacts is ON) or in Ghost Contacts are intentionally excluded from block rules.</li>
+              <li><strong>VoIP or carrier behavior:</strong> iOS Call Directory only filters standard cellular phone calls, not third-party VoIP apps. Depending on your mobile carrier, blocked callers may still be able to leave a voicemail.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I unblock a number?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>You have three ways to allow a number that is currently blocked:</p>
+            <ul>
+              <li><strong>Edit or remove the rule:</strong> Paste the number into <strong>Check a Number</strong> on the Calls tab to see which rule matches it, then tap <strong>Edit Rule</strong> to pause, narrow, or delete it. You can also toggle a rule off or swipe left to delete it directly in the <strong>Calls</strong> tab.</li>
+              <li><strong>Keep a broad rule, allow one caller via Apple Contacts:</strong> Save the number to Apple Contacts and ensure <strong>Protect Saved Contacts</strong> is turned ON in CallCordon Settings.</li>
+              <li><strong>Keep a broad rule, allow one caller privately:</strong> Save the number in <strong>Ghost Contacts</strong> — active Ghost Contacts are automatically excluded from matching blocking rules.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How does SMS filtering work?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>CallCordon uses Apple's on-device <strong>IdentityLookup</strong> framework (<code>CallCordon SMS</code>). When enabled in iPhone Settings, iOS passes eligible SMS and MMS messages from unknown senders to the extension on your iPhone — never to external servers.</p>
+            <p>On CallCordon Pro, the Smart SMS Organizer sorts unknown-sender messages into Apple Messages' native categories: <strong>Transactional</strong> (Finance, Orders, Reminders), <strong>Promotional</strong> (Offers, Coupons), parent Transactions/Promotions folders for other recognized types, or <strong>Junk</strong>. You can also create custom sender or keyword rules and test them in the built-in sandbox. iMessage conversations and known contacts are never filtered by iOS.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Are OTPs and banking messages filtered?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>CallCordon is designed to keep transactional alerts like OTPs and bank notifications out of Junk. In the <strong>SMS</strong> tab, you can keep <strong>Protect OTP &amp; Bank Alerts</strong> turned ON to prevent your custom Junk rules from routing OTPs or verified transactional alerts (such as <code>-T</code> and <code>-G</code> sender IDs in India) into Junk.</p>
+            <p>Because message formats vary across banks and carriers, this safeguard is not guaranteed for every message format — we recommend periodically checking your Transactions and Junk tabs in Apple Messages after adding custom rules.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>What are Ghost Contacts?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>Ghost Contacts</strong> is a private Caller ID vault inside CallCordon, kept completely separate from your Apple Contacts. It lets you label temporary callers — such as delivery partners, repair technicians, drivers, or one-time sellers — so their label appears on your incoming call screen without cluttering your address book or syncing to messaging apps.</p>
+            <p>Active Ghost Contacts are also protected from your blocking rules. Free plans include up to 5 active Ghost Contacts; CallCordon Pro unlocks unlimited Ghost Contacts, automatic expiry timers (24 hours, 7 days, or 30 days), and optional iCloud Sync across your own Apple devices.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>What are Regional Shields?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>Regional Shields</strong> are optional, one-tap prefix packs covering common telemarketer and commercial calling series for your selected region (plus an <strong>Other Regions</strong> section if you receive international spam). All packs are OFF by default and only run on your iPhone when you choose to enable them.</p>
+            <p>Pack definitions can be updated over the air from CallCordon's public catalog (<code>catalog.json</code>) when you open the app or tap <strong>Check for Updates</strong>. You can preview packs on the Free plan and activate them on CallCordon Pro. Large packs may require enabling all five CallCordon extensions (Parts 1–5) in iPhone Settings.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How does spam reporting to 1909 work?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>For users in India (<code>+91</code>), CallCordon's <strong>Report Spammer</strong> tool helps you prepare a formatted UCC complaint SMS for unwanted calls or texts received within the last 7 days, addressed to <strong>1909</strong>. You can also choose to block the exact number at the same time.</p>
+            <p>CallCordon opens Apple Messages with the draft pre-filled so you can review it before sending through your mobile operator. Saving a report locally does not submit it — it is only sent if you tap Send in Apple Messages. Standard carrier rules apply, and sending a message does not guarantee that your operator accepted or resolved the complaint. In other regions, CallCordon supports local shortcodes (such as 7726) or a custom shortcode.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Does CallCordon access my personal information?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>CallCordon does not require an account and contains no analytics, advertising SDKs, or third-party tracking. Call matching, SMS filtering, saved-contact checks, and QR camera scanning run locally on your iPhone.</p>
+            <p>If you grant Contacts access for <strong>Protect Saved Contacts</strong>, your contacts are checked only on your device and never leave your iPhone. Optional Pro <strong>iCloud Sync</strong> uses Apple's <code>NSUbiquitousKeyValueStore</code> tied to your own Apple Account (Tinilume cannot access it, and Apple Contacts are never synced). Periodic read-only checks for public catalog updates send no user identifiers, phone numbers, contacts, or rules. Read our full <a href="privacy.html">Privacy Policy</a> for complete details.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I restore purchases?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>If you reinstalled CallCordon or switched to a new iPhone:</p>
+            <ol>
+              <li>Ensure you are signed into the same Apple Account used for your original subscription.</li>
+              <li>Open CallCordon and go to the <strong>Settings</strong> tab.</li>
+              <li>Tap <strong>Restore Purchases</strong> under CallCordon Pro.</li>
+            </ol>
+            <p>Your active Pro subscription will sync from Apple StoreKit and unlock your Pro features automatically.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I cancel my subscription?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>CallCordon Pro subscriptions are managed and billed by Apple. You can cancel or change your plan at any time:</p>
+            <ul>
+              <li>Inside CallCordon: open <strong>Settings &rarr; Manage Subscription</strong>.</li>
+              <li>On your iPhone: open <strong>Settings &rarr; [Your Name] &rarr; Subscriptions &rarr; CallCordon</strong>.</li>
+              <li>On the web: visit <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">Apple Subscription Management</a>.</li>
+            </ul>
+            <p>Canceling stops future automatic renewals, and you keep Pro access until the end of your current billing period.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do introductory offers work?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>CallCordon Pro may include introductory pricing on eligible monthly or annual plans. Eligibility is determined automatically by Apple based on your Apple Account's subscription history.</p>
+            <p>If you are eligible, the introductory offer and renewal terms are shown clearly on the Apple payment sheet before you confirm. Unless canceled at least 24 hours before the end of the introductory period, the subscription renews automatically at the standard plan rate shown in the App Store.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How do I request a refund?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+          <div class="faq-body">
+            <p>All App Store purchases and subscriptions are billed directly by Apple, so developers cannot issue refunds directly. To request a refund:</p>
+            <ol>
+              <li>Visit <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> and sign in with your Apple Account.</li>
+              <li>Select <strong>Request a refund</strong> and choose the reason for your request.</li>
+              <li>Select your <strong>CallCordon Pro</strong> charge and submit.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <p id="faq-empty" class="faq-empty" role="status" aria-live="polite">
+        No matching questions found. Try another keyword or contact us directly below.
+      </p>
+    </section>
+
+    <!-- 4. Subscription Support -->
+    <section id="subscriptions" class="section" aria-labelledby="subscriptions-title">
+      <div class="section-header">
+        <h2 id="subscriptions-title">Subscription Support</h2>
+        <p>Manage your CallCordon Pro plan, check introductory offer terms, or request a refund through Apple.</p>
+      </div>
+
+      <div class="sub-grid">
+        <div class="card">
+          <h3 style="margin: 0; font-size: 1.1rem;">Monthly &amp; Annual CallCordon Pro</h3>
+          <ul class="sub-list">
+            <li><strong>Same Pro features on both plans:</strong> Monthly and Annual subscriptions unlock identical features — up to 5 million blocked/labeled numbers across Parts 1–5, Caller ID labels, Smart SMS Organizer &amp; custom SMS rules, unlimited Ghost Contacts with auto-expiry, Regional Shields, iCloud Sync, QR sharing, and Shortcuts.</li>
+            <li><strong>Local pricing in the App Store:</strong> Current subscription pricing is displayed in your local currency inside CallCordon and on the Apple payment confirmation sheet before purchase.</li>
+            <li><strong>Introductory offers:</strong> Eligible new subscribers see applicable introductory pricing automatically in the app and on Apple's checkout sheet. Eligibility is determined solely by Apple.</li>
+            <li><strong>Auto-renewal &amp; cancellation:</strong> Subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin: 0; font-size: 1.1rem;">Billing &amp; Refund Links</h3>
+          <p style="margin: 10px 0 0; font-size: 0.94rem; color: var(--text-secondary);">
+            Because all subscriptions are processed through Apple's App Store, use Apple's official portals to switch plans, cancel, or request a refund.
+          </p>
+          <div class="action-stack">
+            <a class="btn-primary" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">
+              Manage Apple Subscriptions
+            </a>
+            <a class="btn-secondary" href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">
+              Request a Refund from Apple
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Support -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="section-header">
+        <h2 id="contact-title">Contact Support</h2>
+        <p>Still need help or found a bug? Reach out to the Tinilume support team by email.</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-layout">
+          <div>
+            <h3 style="margin: 0; font-size: 1.15rem;">Email Support</h3>
+            <p style="margin: 8px 0 0; font-size: 0.95rem; color: var(--text-secondary);">
+              Send us an email with <code>[CallCordon]</code> in the subject line so we can route your request quickly.
+            </p>
+            <div class="contact-email-box">tinilume.support@gmail.com</div>
+            <div>
+              <a class="btn-primary" href="mailto:tinilume.support@gmail.com?subject=%5BCallCordon%5D%20Support%20Request&amp;body=Device%20model%3A%20%0AiOS%20version%3A%20%0ACallCordon%20app%20version%3A%20%0A%0ADescription%20of%20the%20issue%3A%20%0A">
+                Email CallCordon Support
+              </a>
+            </div>
+          </div>
+
+          <div class="checklist-card">
+            <h3>Helpful details to include</h3>
+            <ul>
+              <li><strong>Device model</strong> (e.g., iPhone 15 Pro)</li>
+              <li><strong>iOS version</strong> (Settings &rarr; General &rarr; About)</li>
+              <li><strong>CallCordon app version</strong> (Settings tab in CallCordon)</li>
+              <li><strong>Description of the issue</strong> and steps to reproduce it</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="privacy-callout" role="note">
+          <strong>Privacy reminder:</strong> Please do <strong>not</strong> include OTPs, passwords, banking details, sensitive SMS messages, or personal phone numbers in your support email.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 CallCordon. Published by Tinilume.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Terms of Use</a>
+        <a href="https://apps.apple.com/app/id6851202391" target="_blank" rel="noopener noreferrer">App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById("faq-search");
+      var toggleBtn = document.getElementById("faq-toggle-all");
+      var faqItems = Array.prototype.slice.call(document.querySelectorAll("#faq-list .faq-item"));
+      var emptyMsg = document.getElementById("faq-empty");
+
+      if (!faqItems.length) return;
+
+      function updateToggleLabel() {
+        var visible = faqItems.filter(function (el) { return el.style.display !== "none"; });
+        var allOpen = visible.length > 0 && visible.every(function (el) { return el.open; });
+        toggleBtn.textContent = allOpen ? "Collapse All" : "Expand All";
+        toggleBtn.setAttribute("aria-expanded", String(allOpen));
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          var visible = faqItems.filter(function (el) { return el.style.display !== "none"; });
+          var shouldOpen = !visible.every(function (el) { return el.open; });
+          visible.forEach(function (el) { el.open = shouldOpen; });
+          updateToggleLabel();
+        });
+      }
+
+      faqItems.forEach(function (el) {
+        el.addEventListener("toggle", updateToggleLabel);
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          var query = searchInput.value.trim().toLowerCase();
+          var visibleCount = 0;
+
+          faqItems.forEach(function (el) {
+            var matches = !query || el.textContent.toLowerCase().indexOf(query) !== -1;
+            el.style.display = matches ? "" : "none";
+            if (matches) {
+              visibleCount += 1;
+              if (query.length >= 2) {
+                el.open = true;
+              }
+            }
+          });
+
+          if (emptyMsg) {
+            emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+          }
+          updateToggleLabel();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
